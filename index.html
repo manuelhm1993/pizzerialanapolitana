@@ -16,6 +16,7 @@
   }
   *{box-sizing:border-box;margin:0}
   html,body{height:100%}
+  @supports (height:100dvh){body{height:100dvh}}
   body{
     font-family:"Inter Tight","Helvetica Neue",Helvetica,Arial,sans-serif;
     color:var(--ink);
@@ -123,11 +124,26 @@
   .m-tenedor2{width:34px;right:clamp(-40px,0vw,0px);bottom:30%;transform:rotate(5deg)}
   .m-cuchillo2{width:28px;right:clamp(250px,22vw,300px);bottom:9%;transform:rotate(-3deg);display:none}
   @media (min-width:1100px){.m-cuchillo1,.m-cuchillo2{display:block}}
+  /* Celular vertical: el modal deja libres una franja arriba y otra abajo para que la mesa se vea */
   @media (max-width:700px){
-    .m-plato1{width:150px;top:-30px;left:-30px}
-    .m-plato2{width:170px;bottom:-40px;right:-40px}
-    .m-botella{width:200px;bottom:-10px;left:-60px}
-    .m-copa{width:80px;top:-10px;right:-5px}
+    body{padding:calc(118px + env(safe-area-inset-top)) 14px calc(132px + env(safe-area-inset-bottom))}
+    .mesa svg{filter:drop-shadow(3px 5px 5px rgba(80,0,5,.35))}
+    .m-plato1{width:104px;left:10px;top:max(10px,env(safe-area-inset-top));bottom:auto}
+    .m-copa{width:62px;left:calc(50% - 31px);right:auto;top:calc(24px + env(safe-area-inset-top));bottom:auto}
+    .m-plato2{width:104px;right:10px;left:auto;top:max(10px,env(safe-area-inset-top));bottom:auto}
+    .m-botella{width:min(230px,60vw);left:50%;margin-left:calc(min(230px,60vw) / -2);bottom:calc(26px + env(safe-area-inset-bottom));top:auto;transform:rotate(-4deg)}
+    .m-tenedor1,.m-tenedor2,.m-cuchillo1,.m-cuchillo2{display:block!important;width:18px;bottom:calc(16px + env(safe-area-inset-bottom));top:auto;transform:none}
+    .m-tenedor1{left:14px;right:auto}
+    .m-cuchillo1{left:auto;right:14px}
+    .m-tenedor2,.m-cuchillo2{display:none!important}
+  }
+  /* Celular horizontal: la mesa va a los costados */
+  @media (max-height:520px) and (orientation:landscape){
+    body{padding:10px 140px}
+    .m-plato1{width:110px;left:14px;top:14px}
+    .m-copa{width:70px;left:34px;right:auto;top:auto;bottom:22px}
+    .m-plato2{width:110px;right:14px;left:auto;top:14px;bottom:auto}
+    .m-botella{width:170px;left:auto;margin-left:0;right:-10px;bottom:24px;top:auto;transform:rotate(-20deg)}
     .m-tenedor1,.m-tenedor2,.m-cuchillo1,.m-cuchillo2{display:none!important}
   }
 </style>
