@@ -165,18 +165,18 @@ const HOURS={0:[10,23],1:[10,22],2:[10,22],3:[10,22],4:[10,22],5:[10,22],6:[10,2
 /* price:null = por confirmar. Editar aquí el menú real. */
 const MENU=[
  {id:"combo",cat:"Combos y especiales",name:"Combo Pizza",desc:"2 pizzas medianas con 1 ingrediente a elección.",price:20,img:"pizzas"},
- {id:"esp",cat:"Combos y especiales",name:"Especial de la Casa",desc:"Escalopa de lomito o de pollo.",price:15},
+ {id:"esp",cat:"Combos y especiales",name:"Especial de la Casa",desc:"Escalopa de lomito.",price:15,img:"escalopa-lomito"},
+ {id:"par",cat:"Carnes y escalopas",name:"Escalopa a la Parma con pasta",desc:"Milanesa, mozzarella, salsa napolitana y parmesano, con pasta.",price:15,img:"escalopa-parma"}/*,
  {id:"toc",cat:"Pizzas",name:"Pizza Tocineta",desc:"Masa de la casa, salsa de la casa, mozzarella y tocineta.",price:null},
  {id:"mar",cat:"Pizzas",name:"Pizza Margarita",desc:"Clásica de la casa.",price:null},
  {id:"cap",cat:"Pizzas",name:"Pizza Caprichosa",desc:"Clásica de la casa.",price:null},
  {id:"cpr",cat:"Pizzas",name:"Pizza Caprese",desc:"Clásica de la casa.",price:null},
  {id:"bol",cat:"Pizzas",name:"Pizza Bologna",desc:"Clásica de la casa.",price:null},
- {id:"par",cat:"Carnes y escalopas",name:"Escalopa a la Parma con pasta",desc:"Milanesa, mozzarella, salsa napolitana y parmesano, con pasta.",price:null,img:"escalopa-parma"},
  {id:"lom",cat:"Carnes y escalopas",name:"Escalopa de lomo con pasta",desc:"Escalopa de lomo acompañada de pasta.",price:null},
  {id:"hon",cat:"Carnes y escalopas",name:"Escalopinas en salsa de hongos",desc:"Escalopinas en salsa de hongos.",price:null},
  {id:"stk",cat:"Carnes y escalopas",name:"Steak pimienta",desc:"Steak en salsa de pimienta.",price:null},
  {id:"tbo",cat:"Carnes y escalopas",name:"T-Bone Fiorentina Italiana",desc:"Corte T-Bone estilo fiorentina.",price:null},
- {id:"maz",cat:"Mariscos",name:"Cazuela de mariscos",desc:"Camarones y calamares con arroz blanco.",price:null}
+ {id:"maz",cat:"Mariscos",name:"Cazuela de mariscos",desc:"Camarones y calamares con arroz blanco.",price:null}*/
 ];
 const $=s=>document.querySelector(s), fmt=n=>"$"+n.toFixed(2);
 let cart=[], cat="Todos", last=null, tt;
