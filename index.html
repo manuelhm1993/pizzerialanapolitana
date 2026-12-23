@@ -3,6 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#E9E0DB">
+<script>try{var t=localStorage.getItem("lanapo_theme");if(t==="dark"||(!t&&matchMedia("(prefers-color-scheme:dark)").matches))document.documentElement.classList.add("dark")}catch(e){}</script>
 <title>Pizzería Napolitana · Maracaibo · Desde 1952</title>
 <meta name="description" content="Pizzería Napolitana en Maracaibo desde 1952. Pizzas, escalopas, pastas y mariscos. Arma tu pedido y envíalo por WhatsApp.">
 <meta property="og:title" content="Pizzería Napolitana · Maracaibo · Desde 1952">
@@ -14,30 +16,43 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:ital,wght@0,400;0,500;0,700;0,800;1,800&display=swap" rel="stylesheet">
 <script src="https://cdn.tailwindcss.com"></script>
-<script>tailwind.config={theme:{extend:{colors:{red:{DEFAULT:'#C8282D',dk:'#9E1B20'},paper:'#E9E0DB',cream:'#FBF7F4',ink:'#1B1B1B'},fontFamily:{sans:['"Inter Tight"','Helvetica Neue','Arial','sans-serif']}}}}</script>
+<script>tailwind.config={darkMode:'class',theme:{extend:{colors:{red:{DEFAULT:'#C8282D',dk:'#9E1B20'},rt:'rgb(var(--rt) / <alpha-value>)',paper:'rgb(var(--paper) / <alpha-value>)',cream:'rgb(var(--cream) / <alpha-value>)',ink:'rgb(var(--ink) / <alpha-value>)',night:'rgb(var(--night) / <alpha-value>)',surface:'rgb(var(--surface) / <alpha-value>)'},fontFamily:{sans:['"Inter Tight"','Helvetica Neue','Arial','sans-serif']}}}}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Restaurant","name":"Pizzería Napolitana","servesCuisine":"Italiana","foundingDate":"1952","telephone":"+582617922736","url":"https://pizzerialanapolitana.com","image":"https://pizzerialanapolitana.com/img/fachada-noche.webp","address":{"@type":"PostalAddress","streetAddress":"Calle 77 (Av. 5 de Julio)","addressLocality":"Maracaibo","addressRegion":"Zulia","postalCode":"4002","addressCountry":"VE"}}</script>
 <style>
-.gingham{--c:10px;background-color:#fff;background-image:repeating-linear-gradient(0deg,rgba(200,40,45,.55) 0 var(--c),transparent var(--c) calc(var(--c)*2)),repeating-linear-gradient(90deg,rgba(200,40,45,.55) 0 var(--c),transparent var(--c) calc(var(--c)*2))}
 .wm{font-style:italic;font-weight:800;letter-spacing:-.02em}
-:focus-visible{outline:3px solid #1B1B1B;outline-offset:2px}
+:root{--paper:233 224 219;--cream:251 247 244;--ink:27 27 27;--night:27 27 27;--surface:255 255 255;--rt:200 40 45}
+.dark{--paper:22 19 18;--cream:32 28 26;--ink:236 229 225;--night:12 10 9;--surface:44 38 35;--rt:242 107 111;color-scheme:dark}
+body{transition:background-color .3s,color .3s}
+input,select{color:rgb(var(--ink))}input::placeholder{color:rgb(var(--ink)/.5)}
+.dark #grid img,.dark #platos img{filter:brightness(.88)}
+:focus-visible{outline:3px solid rgb(var(--ink));outline-offset:2px}
+#visitanos :focus-visible,footer :focus-visible{outline-color:#fff}
 @media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
 </style>
 </head>
 <body class="font-sans bg-paper text-ink antialiased">
 
 <header class="fixed top-0 inset-x-0 z-40 bg-paper/95 backdrop-blur border-b border-ink/10">
-  <div class="gingham h-1.5" style="--c:6px"></div>
+  <div class="bg-red h-1.5"></div>
   <div class="max-w-6xl mx-auto px-4 flex items-center justify-between h-14 md:h-16 gap-3">
     <a href="#inicio" class="flex items-center gap-2.5 shrink-0">
-      <img src="img/logo.png" alt="" width="40" height="40" class="w-9 h-9 md:w-10 md:h-10 rounded-full">
-      <span class="wm text-red text-lg md:text-xl leading-none">Pizzería<br class="md:hidden"> Napolitana</span>
+      <img src="img/logo.webp" alt="" width="40" height="40" class="w-9 h-9 md:w-10 md:h-10 rounded-full">
+      <span class="wm text-rt text-lg md:text-xl leading-none">Pizzería<br class="md:hidden"> Napolitana</span>
     </a>
     <nav class="hidden md:flex gap-6 text-sm font-bold" aria-label="Principal">
-      <a href="#menu" class="hover:text-red">Menú</a><a href="#platos" class="hover:text-red">Los platos</a><a href="#historia" class="hover:text-red">Historia</a><a href="#visitanos" class="hover:text-red">Visítanos</a>
+      <a href="#menu" class="hover:text-rt">Menú</a><a href="#platos" class="hover:text-rt">Los platos</a><a href="#historia" class="hover:text-rt">Historia</a><a href="#visitanos" class="hover:text-rt">Visítanos</a>
     </nav>
-    <button id="openCart" class="relative inline-flex items-center gap-2 bg-red text-white font-bold text-sm px-4 py-2.5 rounded-full hover:bg-red-dk" aria-label="Abrir mi pedido">
-      Mi pedido <span id="badge" class="bg-white text-red min-w-[22px] h-[22px] px-1.5 rounded-full text-xs grid place-items-center">0</span>
+    <div class="flex items-center gap-2.5">
+    <button id="theme" type="button" aria-label="Cambiar a modo oscuro" class="w-10 h-10 rounded-full border border-ink/20 bg-surface grid place-items-center shrink-0 hover:border-red">
+      <svg class="w-5 h-5 dark:hidden" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21 12.8A9 9 0 1111.2 3a7 7 0 009.8 9.8z"/></svg>
+      <svg class="w-5 h-5 hidden dark:block" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
     </button>
+    <button id="openCart" class="inline-flex items-center gap-2 bg-red text-white font-bold text-sm h-10 pl-3.5 pr-2.5 sm:px-4 rounded-full hover:bg-red-dk whitespace-nowrap" aria-label="Abrir mi pedido">
+      <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.1" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"/></svg>
+      <span class="hidden sm:inline">Mi pedido</span>
+      <span id="badge" class="bg-white text-red min-w-[22px] h-[22px] px-1.5 rounded-full text-xs grid place-items-center">0</span>
+    </button>
+    </div>
   </div>
   <nav class="md:hidden flex gap-5 overflow-x-auto px-4 pb-2 text-sm font-bold whitespace-nowrap" aria-label="Secciones">
     <a href="#menu">Menú</a><a href="#platos">Los platos</a><a href="#historia">Historia</a><a href="#visitanos">Visítanos</a>
@@ -45,24 +60,24 @@
 </header>
 
 <main>
-<section id="inicio" class="relative pt-28 md:pt-24 min-h-[88vh] flex items-end text-white bg-ink">
-  <img src="img/fachada-noche.webp" alt="Fachada nocturna de la Pizzería Napolitana en Maracaibo" class="absolute inset-0 w-full h-full object-cover" fetchpriority="high">
-  <div class="absolute inset-0 bg-gradient-to-t from-ink via-ink/60 to-ink/20"></div>
+<section id="inicio" class="relative pt-28 md:pt-24 min-h-[88vh] flex items-end text-white bg-night">
+  <img src="img/fachada-noche.webp" alt="Fachada nocturna de la Pizzería Napolitana en Maracaibo" class="absolute inset-0 w-full h-full object-cover" style="object-position:50% 25%" fetchpriority="high">
+  <div class="absolute inset-0 bg-gradient-to-t from-night via-night/60 to-night/20"></div>
   <div class="relative max-w-6xl mx-auto px-4 pb-14 w-full">
     <span id="openNow" class="inline-flex items-center gap-2 bg-white/15 backdrop-blur border border-white/30 px-3.5 py-1.5 rounded-full text-sm font-bold mb-5"></span>
     <h1 class="text-4xl sm:text-6xl font-extrabold leading-[1.02] tracking-tight max-w-3xl">Más de 70 años, <span class="wm">3 generaciones</span>, una tradición.</h1>
     <p class="mt-4 text-lg max-w-xl text-white/90">Pizzas, escalopas, pastas y mariscos en Maracaibo, desde 1952. Arma tu pedido y envíalo por WhatsApp.</p>
     <div class="mt-7 flex flex-col sm:flex-row gap-3">
       <a href="#menu" class="bg-red hover:bg-red-dk text-white font-bold px-8 py-4 rounded-full text-center">Ver el menú</a>
-      <button data-wa class="bg-white text-ink hover:bg-paper font-bold px-8 py-4 rounded-full">Pedir por WhatsApp</button>
+      <button data-wa class="bg-white text-night hover:bg-white/90 font-bold px-8 py-4 rounded-full">Pedir por WhatsApp</button>
     </div>
   </div>
 </section>
 
-<div class="gingham h-4"></div>
+<div class="bg-red h-1.5"></div>
 
 <section id="menu" class="max-w-6xl mx-auto px-4 py-16">
-  <p class="text-red font-bold uppercase tracking-widest text-xs">Nuestra carta</p>
+  <p class="text-rt font-bold uppercase tracking-widest text-xs">Nuestra carta</p>
   <h2 class="text-3xl sm:text-5xl font-extrabold tracking-tight mt-1">El menú</h2>
   <p class="mt-3 max-w-2xl text-ink/75">Agrega lo que quieras al pedido y envíalo por WhatsApp. Confirmamos disponibilidad y precio final contigo.</p>
   <div id="cats" class="flex flex-wrap gap-2 mt-7" role="group" aria-label="Filtrar por categoría"></div>
@@ -83,22 +98,26 @@
   </div>
 </section>
 
-<section id="historia" class="max-w-6xl mx-auto px-4 py-16 grid lg:grid-cols-2 gap-10 items-center">
-  <img src="img/fachada-dia.webp" alt="Fachada de la Pizzería Napolitana de día, con jardineras y mesas en la acera" class="rounded-2xl w-full object-cover" loading="lazy">
-  <div>
-    <p class="text-red font-bold uppercase tracking-widest text-xs">Nuestra historia</p>
-    <h2 class="text-3xl sm:text-5xl font-extrabold tracking-tight mt-1">Una tradición marabina</h2>
-    <p class="mt-4 text-ink/80">La Pizzería Napolitana nació en 1952 de la mano del inmigrante italiano Giuseppe “Pepe” Bolla, con recetas de familia y una masa fina de estilo casero. Se le atribuye haber ayudado a popularizar en la ciudad la pizza, la escalopa y el pasticho.</p>
-    <p class="mt-3 text-ink/80">Hoy, tres generaciones de la familia Bolla después, la casa conserva el espíritu del primer día y se ha vuelto parte del imaginario de Maracaibo.</p>
-    <div class="grid grid-cols-3 gap-3 mt-7 text-center">
-      <div class="bg-red text-white rounded-xl py-4"><b class="block text-3xl">+70</b><span class="text-xs">años</span></div>
-      <div class="bg-red text-white rounded-xl py-4"><b class="block text-3xl">3</b><span class="text-xs">generaciones</span></div>
-      <div class="bg-red text-white rounded-xl py-4"><b class="block text-3xl">1952</b><span class="text-xs">fundación</span></div>
+<section id="historia" class="max-w-6xl mx-auto px-4 py-20">
+  <div class="grid lg:grid-cols-12 gap-10 lg:gap-14">
+    <div class="lg:col-span-5">
+      <p class="text-rt font-bold uppercase tracking-widest text-xs">Nuestra historia</p>
+      <h2 class="text-4xl sm:text-6xl font-extrabold tracking-tight leading-[1.02] mt-2">Una tradición <span class="wm text-rt">marabina</span></h2>
+      <p class="mt-6 text-xl font-bold leading-snug border-l-4 border-red pl-4">Desde 1952 conservamos el concepto original: cocina casera, masa fina y recetas de familia.</p>
     </div>
+    <div class="lg:col-span-7 space-y-5 text-lg text-ink/80 leading-relaxed">
+      <p>Todo empezó cuando <strong class="text-ink">Giuseppe “Pepe” Bolla</strong>, inmigrante italiano que había trabajado como mesonero en la ciudad, abrió la Pizzería Napolitana con las recetas de su familia. Se le atribuye haber ayudado a popularizar en Maracaibo tres platos que hoy sentimos propios: <strong class="text-ink">la pizza, la escalopa y el pasticho</strong>.</p>
+      <p>Más de siete décadas después, la casa sigue en manos de <strong class="text-ink">la familia Bolla</strong>, ya en su tercera generación. Por sus mesas han pasado clientes de toda la vida, artistas y celebraciones, y la Napolitana se volvió parte del imaginario de la ciudad: un lugar al que se vuelve y al que se trae a quien se quiere.</p>
+    </div>
+  </div>
+  <div class="mt-14 grid sm:grid-cols-3 border-t-2 border-ink sm:divide-x divide-ink/20">
+    <div class="py-7 sm:pr-8"><p class="text-6xl sm:text-7xl font-extrabold tracking-tight text-rt leading-none" data-count="1952">1952</p><p class="mt-3 font-extrabold text-lg">Nace la Napolitana</p><p class="text-sm text-ink/70">Pepe Bolla abre sus puertas en Maracaibo.</p></div>
+    <div class="py-7 sm:px-8 border-t sm:border-t-0 border-ink/20"><p class="text-6xl sm:text-7xl font-extrabold tracking-tight text-rt leading-none" data-count="3">3</p><p class="mt-3 font-extrabold text-lg">Generaciones</p><p class="text-sm text-ink/70">La familia Bolla sigue al frente de la casa.</p></div>
+    <div class="py-7 sm:pl-8 border-t sm:border-t-0 border-ink/20"><p class="text-6xl sm:text-7xl font-extrabold tracking-tight text-rt leading-none" data-count="70" data-pre="+">+70</p><p class="mt-3 font-extrabold text-lg">Años de tradición</p><p class="text-sm text-ink/70">Pizza, escalopa y pasticho en las mesas de Maracaibo.</p></div>
   </div>
 </section>
 
-<section id="visitanos" class="bg-ink text-white py-16">
+<section id="visitanos" class="bg-night text-white py-16">
   <div class="max-w-6xl mx-auto px-4 grid md:grid-cols-2 gap-10">
     <div>
       <p class="text-white/70 font-bold uppercase tracking-widest text-xs">Visítanos</p>
@@ -112,54 +131,54 @@
       </dl>
       <a href="https://www.google.com/maps/search/?api=1&query=Pizzer%C3%ADa+La+Napolitana+Maracaibo" target="_blank" rel="noopener" class="inline-block mt-7 bg-red hover:bg-red-dk font-bold px-7 py-3.5 rounded-full">Cómo llegar</a>
     </div>
-    <div class="gingham rounded-2xl p-6 flex items-center" style="--c:14px">
-      <div class="bg-paper text-ink rounded-xl p-6 w-full">
-        <h3 class="wm text-red text-2xl">¿Antojo?</h3>
-        <p class="mt-2">Pide por WhatsApp y te confirmamos al momento.</p>
-        <button data-wa class="mt-4 w-full bg-red hover:bg-red-dk text-white font-bold py-3.5 rounded-full">Escribir por WhatsApp</button>
-      </div>
+    <div class="bg-red text-white rounded-2xl p-8 flex flex-col justify-center">
+      <img src="img/logo.webp" alt="" width="56" height="56" class="w-14 h-14 rounded-full ring-2 ring-white/70 mb-4">
+      <h3 class="wm text-3xl">¿Antojo?</h3>
+      <p class="mt-2 text-white/90">Pide por WhatsApp y te confirmamos al momento.</p>
+      <button data-wa class="mt-5 w-full bg-white text-red hover:bg-white/90 font-bold py-3.5 rounded-full">Escribir por WhatsApp</button>
+      <p class="mt-3 text-xs text-white/75 text-center">+58 412-165-9422</p>
     </div>
   </div>
 </section>
 </main>
 
-<footer class="bg-ink text-white/70 text-xs border-t border-white/10">
+<footer class="bg-night text-white/70 text-xs border-t border-white/10">
   <div class="max-w-6xl mx-auto px-4 py-6 flex flex-col sm:flex-row justify-between gap-2">
     <p>© <span id="yr"></span> Pizzería Napolitana · Maracaibo · Desde 1952</p><p>Desarrollado por <a target="_blank" href="https://mhenriquez.com">mhenriquez.com</a></p>
   </div>
 </footer>
 
-<button data-wa aria-label="Escribir por WhatsApp" class="fixed bottom-5 right-5 z-30 bg-white border border-ink/15 shadow-lg rounded-full px-4 py-3 font-bold text-sm hover:bg-paper">WhatsApp</button>
+<button data-wa aria-label="Escribir por WhatsApp" class="fixed bottom-5 right-5 z-30 bg-cream border border-ink/15 shadow-lg rounded-full px-4 py-3 font-bold text-sm hover:bg-paper">WhatsApp</button>
 
 <div id="drawer" class="fixed inset-0 z-50 hidden" role="dialog" aria-modal="true" aria-label="Mi pedido">
-  <div id="bd" class="absolute inset-0 bg-ink/50"></div>
+  <div id="bd" class="absolute inset-0 bg-night/50"></div>
   <aside id="panel" class="absolute right-0 top-0 h-full w-full max-w-md bg-cream flex flex-col translate-x-full transition-transform duration-300">
-    <div class="gingham h-2" style="--c:6px"></div>
+    <div class="bg-red h-2"></div>
     <div class="flex items-center justify-between px-5 py-4 border-b border-ink/10">
-      <h2 class="wm text-red text-2xl">Tu pedido</h2>
+      <h2 class="wm text-rt text-2xl">Tu pedido</h2>
       <button id="closeCart" class="w-9 h-9 rounded-full border border-ink/20 font-bold" aria-label="Cerrar">✕</button>
     </div>
     <div id="items" class="flex-1 overflow-y-auto p-5 space-y-3"></div>
     <div class="p-5 border-t border-ink/10 bg-paper space-y-2.5">
-      <input id="fName" placeholder="Tu nombre" aria-label="Tu nombre" class="w-full px-4 py-2.5 rounded-xl border border-ink/20 bg-white text-sm">
-      <select id="fMode" aria-label="Modalidad" class="w-full px-4 py-2.5 rounded-xl border border-ink/20 bg-white text-sm">
+      <input id="fName" placeholder="Tu nombre" aria-label="Tu nombre" class="w-full px-4 py-2.5 rounded-xl border border-ink/20 bg-surface text-sm">
+      <select id="fMode" aria-label="Modalidad" class="w-full px-4 py-2.5 rounded-xl border border-ink/20 bg-surface text-sm">
         <option>Retiro en el local</option><option>Delivery</option><option>Comer en el local</option>
       </select>
-      <input id="fAddr" placeholder="Dirección de entrega" aria-label="Dirección" class="hidden w-full px-4 py-2.5 rounded-xl border border-ink/20 bg-white text-sm">
-      <input id="fNotes" placeholder="Notas (opcional)" aria-label="Notas" class="w-full px-4 py-2.5 rounded-xl border border-ink/20 bg-white text-sm">
+      <input id="fAddr" placeholder="Dirección de entrega" aria-label="Dirección" class="hidden w-full px-4 py-2.5 rounded-xl border border-ink/20 bg-surface text-sm">
+      <input id="fNotes" placeholder="Notas (opcional)" aria-label="Notas" class="w-full px-4 py-2.5 rounded-xl border border-ink/20 bg-surface text-sm">
       <div class="flex items-baseline justify-between pt-1"><span class="text-sm font-bold">Total estimado</span><span id="total" class="text-2xl font-extrabold"></span></div>
       <button id="send" class="w-full bg-red hover:bg-red-dk text-white font-bold py-3.5 rounded-full">Enviar pedido por WhatsApp</button>
-      <button id="clear" class="w-full text-sm font-bold text-ink/60 hover:text-red">Vaciar pedido</button>
+      <button id="clear" class="w-full text-sm font-bold text-ink/60 hover:text-rt">Vaciar pedido</button>
     </div>
   </aside>
 </div>
 
-<div id="toast" aria-live="polite" class="fixed bottom-20 left-1/2 -translate-x-1/2 z-[60] opacity-0 pointer-events-none transition-opacity bg-ink text-white text-sm font-bold rounded-full pl-5 pr-3 py-2.5 flex items-center gap-3 shadow-xl max-w-[92vw]">
-  <span id="toastMsg"></span><button id="toastAct" class="hidden bg-white text-ink rounded-full px-3 py-1 text-xs"></button>
+<div id="toast" aria-live="polite" class="fixed bottom-20 left-1/2 -translate-x-1/2 z-[60] opacity-0 pointer-events-none transition-opacity bg-night border border-white/20 text-white text-sm font-bold rounded-full pl-5 pr-3 py-2.5 flex items-center gap-3 shadow-xl max-w-[92vw]">
+  <span id="toastMsg"></span><button id="toastAct" class="hidden bg-white text-night rounded-full px-3 py-1 text-xs"></button>
 </div>
 
 <script>
-const WA="584121659422", KEY="lanapo_v1";
+const WA="584121659422", KEY="lanapo_v1", TKEY="lanapo_theme";
 /* Horario provisional (0=domingo). Confirmar con el local. */
 const HOURS={0:[10,23],1:[10,22],2:[10,22],3:[10,22],4:[10,22],5:[10,22],6:[10,22]};
 /* price:null = por confirmar. Editar aquí el menú real. */
@@ -197,12 +216,12 @@ function renderCats(){const cs=["Todos",...new Set(MENU.map(m=>m.cat))];
 function renderMenu(){
   $("#grid").innerHTML=MENU.filter(m=>cat==="Todos"||m.cat===cat).map(m=>`
   <article class="bg-cream rounded-2xl overflow-hidden border border-ink/10 flex flex-col">
-   ${m.img?`<img src="img/${m.img}.webp" alt="${m.name}" loading="lazy" class="h-44 w-full object-cover">`:`<div class="gingham h-3" style="--c:6px"></div>`}
+   ${m.img?`<img src="img/${m.img}.webp" alt="${m.name}" loading="lazy" class="h-44 w-full object-cover">`:`<div class="bg-red h-1.5"></div>`}
    <div class="p-5 flex flex-col flex-1 gap-3">
     <div class="flex justify-between gap-3"><h3 class="font-extrabold text-lg leading-snug">${m.name}</h3>
-     <span class="font-extrabold text-red shrink-0">${m.price==null?'<span class="text-xs text-ink/60 font-bold">Consultar</span>':fmt(m.price)}</span></div>
+     <span class="font-extrabold text-rt shrink-0">${m.price==null?'<span class="text-xs text-ink/60 font-bold">Consultar</span>':fmt(m.price)}</span></div>
     <p class="text-sm text-ink/70 flex-1">${m.desc}</p>
-    <button data-add="${m.id}" class="w-full border-2 border-red text-red hover:bg-red hover:text-white font-bold py-2.5 rounded-full text-sm">Agregar al pedido</button>
+    <button data-add="${m.id}" class="w-full border-2 border-red text-rt hover:bg-red hover:text-white font-bold py-2.5 rounded-full text-sm">Agregar al pedido</button>
    </div></article>`).join("")}
 
 function renderCart(){
@@ -211,14 +230,14 @@ function renderCart(){
   const known=rows.reduce((s,r)=>s+(r.m.price||0)*r.qty,0), pending=rows.some(r=>r.m.price==null);
   $("#total").textContent=cart.length?fmt(known)+(pending?" +":""):"$0.00";
   $("#items").innerHTML=cart.length?rows.map(r=>`
-   <div class="bg-white rounded-2xl p-4 border border-ink/10 flex gap-3 justify-between">
+   <div class="bg-surface rounded-2xl p-4 border border-ink/10 flex gap-3 justify-between">
     <div class="min-w-0"><h4 class="font-extrabold leading-snug">${r.m.name}</h4>
      <p class="text-sm text-ink/60">${r.m.price==null?"Precio por confirmar":fmt(r.m.price*r.qty)}</p></div>
     <div class="flex items-center gap-1 shrink-0 self-center">
      <button data-q="${r.id}" data-d="-1" class="w-8 h-8 rounded-full border border-ink/20 font-bold" aria-label="Menos">−</button>
      <span class="w-6 text-center font-bold">${r.qty}</span>
      <button data-q="${r.id}" data-d="1" class="w-8 h-8 rounded-full border border-ink/20 font-bold" aria-label="Más">+</button></div></div>`).join("")
-   :`<div class="text-center py-14"><p class="wm text-red text-2xl">Tu pedido está vacío</p><p class="text-sm text-ink/60 mt-2">Agrega algo del menú para empezar.</p></div>`;
+   :`<div class="text-center py-14"><p class="wm text-rt text-2xl">Tu pedido está vacío</p><p class="text-sm text-ink/60 mt-2">Agrega algo del menú para empezar.</p></div>`;
   form.addr.classList.toggle("hidden",form.mode.value!=="Delivery");
   save()}
 
@@ -260,6 +279,17 @@ document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!$("#drawer").class
 Object.values(form).forEach(f=>{f.addEventListener("input",renderCart);f.addEventListener("change",renderCart)});
 
 $("#yr").textContent=new Date().getFullYear();
+const root=document.documentElement,mq=matchMedia("(prefers-color-scheme:dark)");
+function setTheme(d,persist){root.classList.toggle("dark",d);const b=$("#theme");b.setAttribute("aria-label",d?"Cambiar a modo claro":"Cambiar a modo oscuro");
+  document.querySelector('meta[name="theme-color"]').content=d?"#161312":"#E9E0DB";if(persist){try{localStorage.setItem(TKEY,d?"dark":"light")}catch(e){}}}
+$("#theme").onclick=()=>setTheme(!root.classList.contains("dark"),true);
+mq.addEventListener("change",e=>{let t=null;try{t=localStorage.getItem(TKEY)}catch(x){}if(!t)setTheme(e.matches)});
+setTheme(root.classList.contains("dark"));
+const reduce=matchMedia("(prefers-reduced-motion:reduce)").matches;
+if(!reduce&&"IntersectionObserver"in window)document.querySelectorAll("[data-count]").forEach(el=>{
+  const end=+el.dataset.count,pre=el.dataset.pre||"",from=end>1000?1900:0;el.textContent=pre+from;
+  new IntersectionObserver((en,ob)=>{if(!en[0].isIntersecting)return;ob.disconnect();const t0=performance.now();
+    (function f(t){const p=Math.min((t-t0)/1400,1),e=1-Math.pow(1-p,3);el.textContent=pre+Math.round(from+(end-from)*e);if(p<1)requestAnimationFrame(f)})(t0)},{threshold:.6}).observe(el)});
 load();renderCats();renderMenu();renderCart();openStatus();
 </script>
 </body>
